@@ -424,7 +424,7 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = True
 
 
-def _banner(app, url):
+def _banner(app, url, browser=True):
     lab = app.lab.ports
     parts = [f"{name} {lab[name]}" for name in ("ftp", "ssh", "smtp", "http", "closed", "filtered") if name in lab]
     line = "-" * 64
@@ -438,7 +438,8 @@ def _banner(app, url):
         f"  Lab target  127.0.0.1  " + "  ".join(parts),
         f"  Python      {platform.python_version()} ({sys.executable})",
         "",
-        "  Opening your browser. If it doesn't open, copy the Course link above.",
+        ("  Opening your browser. If it doesn't open, copy the Course link above." if browser
+         else "  Open the Course link above in your browser."),
         "  Press Ctrl+C here to stop. Your progress is saved as you go.",
         "",
     ])
@@ -465,7 +466,7 @@ def main(argv=None):
     server.app = app
     app.port = server.server_address[1]
     url = f"http://127.0.0.1:{app.port}/?token={app.token}"
-    print(_banner(app, url), flush=True)
+    print(_banner(app, url, not args.no_browser), flush=True)
     if not args.no_browser:
         threading.Timer(0.5, webbrowser.open, args=(url,)).start()
     try:
