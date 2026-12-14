@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyScan Lab</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/static/logo.svg" alt="" width="26" height="26">
+      <div>
+        <div class="brand-name">PyScan Lab</div>
+        <div class="brand-sub">Build a TCP port scanner in Python</div>
+      </div>
+    </div>
+    <nav class="mission-nav" id="missionNav" aria-label="Missions"></nav>
+    <div class="top-actions">
+      <button class="chip" id="labBtn" title="The practice target running on your machine">
+        <span class="dot"></span>Lab target
+      </button>
+      <button class="chip" id="scopeBtn" title="Hosts you're authorized to scan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6z"/></svg>
+        Scope <span class="count" id="scopeCount"></span>
+      </button>
+      <button class="chip" id="rulesBtn" title="Rules of engagement">Rules</button>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <aside class="mission-pane" id="missionPane" aria-label="Mission"></aside>
+    <div class="split-v" id="splitV" role="separator" aria-orientation="vertical"></div>
+    <section class="work">
+      <div class="editor-pane">
+        <div class="pane-bar">
+          <div class="tabs">
+            <div class="tab active file-tab" id="fileTab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>
+              <span id="fileName">mission1.py</span>
+              <span class="save-state" id="saveState"></span>
+            </div>
+          </div>
+          <div class="bar-actions">
+            <button class="btn ghost sm" id="resetBtn" title="Start this mission's file over">Reset</button>
+            <button class="btn primary" id="runBtn" title="Run with python3 and check your work (Ctrl+Enter)">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <span>Run</span> <kbd>Ctrl&#8629;</kbd>
+            </button>
+          </div>
+        </div>
+        <div class="editor" id="editor"></div>
+      </div>
+      <div class="split-h" id="splitH" role="separator" aria-orientation="horizontal"></div>
+      <div class="term-pane">
+        <div class="pane-bar">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="terminal" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l6 6-6 6M12 19h8"/></svg>
+              Terminal
+            </button>
+            <button class="tab" data-tab="lablog" role="tab" title="What the lab target saw: the defender's view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+              Lab log <span class="badge" id="labBadge" hidden></span>
+            </button>
+          </div>
+          <div class="bar-actions">
+            <span class="run-state" id="runState"></span>
+            <button class="btn ghost sm" id="stopBtn" disabled title="Stop the program (Ctrl+C in the terminal)">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Stop
+            </button>
+            <button class="btn ghost sm" id="clearBtn" title="Clear the terminal (Ctrl+L)">Clear</button>
+          </div>
+        </div>
+        <div class="terminal" id="terminal" tabindex="-1"></div>
+        <div class="lablog" id="lablog" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="sbPython"></span>
+    <span id="sbWorkspace"></span>
+    <span class="grow"></span>
+    <span id="sbScope"></span>
+    <span>Ctrl+Enter run &middot; Ctrl+/ comment &middot; Tab indent</span>
+  </footer>
+
+  <div class="modal-root" id="modalRoot" hidden></div>
+  <div class="toasts" id="toasts"></div>
+
+  <script src="/static/editor.js"></script>
+  <script src="/static/terminal.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

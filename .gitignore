@@ -1,0 +1,8 @@
+# your course work and progress (stays on your machine)
+workspace/
+
+# Python
+__pycache__/
+*.pyc
+*.tmp
+.venv/
